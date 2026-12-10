@@ -63,3 +63,10 @@ h3 { font-size:clamp(1.35rem,3vw,2rem); }
 .language-switch { display:inline-flex; align-items:center; gap:4px; color:var(--muted); white-space:nowrap; }
 .language-switch button { border:0; border-radius:4px; padding:6px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
 .language-switch button[aria-pressed="true"] { background:#eeefec; color:var(--ink); font-weight:750; }
+
+.photos > h2 { margin-bottom:8px; }
+.gallery-hint { margin-bottom:18px; }
+.gallery { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; padding-bottom:10px; cursor:grab; }
+.gallery:focus-visible { outline:2px solid #3d6455; outline-offset:4px; }
+.gallery img { display:block; flex:0 0 auto; width:clamp(220px,56%,420px); height:auto; aspect-ratio:3 / 4; scroll-snap-align:start; border-radius:8px; user-select:none; }
+.gallery.is-dragging { cursor:grabbing; scroll-snap-type:none; user-select:none; }

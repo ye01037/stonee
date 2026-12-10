@@ -7,12 +7,13 @@
   <title data-en="Dolmaengi · Meoowstone">돌맹이 · Meoowstone</title>
   <link rel="stylesheet" href="site.css">
   <script src="language.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
 <body>
   <header class="shell nav">
     <a class="wordmark" href="./">stonee</a>
     <nav aria-label="주 메뉴" data-en-label="Main navigation">
-      <a href="#photos" data-en="Photos">사진</a>
+      <a href="#photos" data-en="Gallery">미술관</a>
       <a href="https://www.instagram.com/meoowstone/">Instagram</a>
       <a href="contact.html" data-en="Contact">문의</a>
       <div class="language-switch" role="group" aria-label="언어 / Language">
@@ -32,14 +33,12 @@
       <img class="hero-photo" src="dolmaengi-cutout.png" alt="앞발을 모아 엎드린 돌맹이" data-en-alt="Dolmaengi lying down with paws together" width="1057" height="1488">
     </section>
     <section class="photos" id="photos">
-      <h2 data-en="Photos">사진</h2>
-      <div class="story">
-        <span class="photo-placeholder" aria-hidden="true"></span>
-        <div><h3 data-en="Dolmaengi’s Christmas">돌맹이의 크리스마스</h3><p data-en="Dolmaengi dances in a string of colorful lights.">알록달록한 전구를 두르고 춤추는 돌맹이.</p></div>
-      </div>
-      <div class="story reverse">
-        <span class="photo-placeholder" aria-hidden="true"></span>
-        <div><h3>Unplugged</h3><p data-en="The dancing goes on even after the lights are unplugged.">플러그를 뽑아도 춤은 계속된다.</p></div>
+      <h2 id="gallery-title" data-en="Dolmaengi’s Gallery">돌맹이 미술관</h2>
+      <p class="gallery-hint" data-en="Swipe or drag sideways to explore.">옆으로 밀거나 드래그해서 작품을 감상해 보세요.</p>
+      <div class="gallery" role="region" tabindex="0" aria-labelledby="gallery-title">
+        <img src="gallery-cafe.jpg" alt="별이 빛나는 밤의 카페에 앉은 돌맹이" data-en-alt="Dolmaengi at a café under a starry sky" width="1086" height="1448" draggable="false">
+        <img src="gallery-pearl.webp" alt="진주 귀걸이를 한 소녀 곁의 돌맹이" data-en-alt="Dolmaengi beside the Girl with a Pearl Earring" width="1086" height="1448" draggable="false" loading="lazy">
+        <img src="gallery-field.jpg" alt="이삭 줍는 사람들 앞에 엎드린 돌맹이" data-en-alt="Dolmaengi crouching in front of the gleaners" width="1086" height="1448" draggable="false" loading="lazy">
       </div>
     </section>
     <section class="collab">
