@@ -1,23 +1,50 @@
 const gallery = document.querySelector('.gallery');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let drag;
 
+function moveGallery(direction) {
+  const images = [...gallery.children];
+  for (const image of images) {
+    image.getAnimations().forEach((animation) => animation.cancel());
+  }
+
+  const previous = images.map((image) => image.getBoundingClientRect());
+  const wrapping = direction > 0 ? images[0] : images[images.length - 1];
+  if (direction > 0) gallery.append(wrapping);
+  else gallery.prepend(wrapping);
+
+  if (reducedMotion.matches) return;
+
+  images.forEach((image, index) => {
+    const before = previous[index];
+    const after = image.getBoundingClientRect();
+    const offset = image === wrapping ? direction * after.width : before.left - after.left;
+    image.animate([
+      { transform: `translateX(${offset}px) scale(${before.width / after.width})` },
+      { transform: 'none' },
+    ], { duration: 300, easing: 'cubic-bezier(.22,.72,.24,1)' });
+  });
+}
+
 gallery.addEventListener('pointerdown', (event) => {
-  if (event.pointerType !== 'mouse' || event.button !== 0) return;
-  drag = { id: event.pointerId, x: event.clientX, left: gallery.scrollLeft };
-  gallery.focus({ preventScroll: true });
+  if (!event.isPrimary || event.button !== 0) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
   gallery.setPointerCapture(event.pointerId);
-  gallery.classList.add('is-dragging');
 });
 
-gallery.addEventListener('pointermove', (event) => {
-  if (drag?.id === event.pointerId) {
-    gallery.scrollLeft = drag.left + drag.x - event.clientX;
+gallery.addEventListener('pointerup', (event) => {
+  if (event.pointerId !== drag?.id) return;
+  const horizontal = event.clientX - drag.x;
+  const vertical = event.clientY - drag.y;
+  drag = undefined;
+  if (Math.abs(horizontal) >= 28 && Math.abs(horizontal) > Math.abs(vertical)) {
+    moveGallery(horizontal < 0 ? 1 : -1);
   }
 });
 
-for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-  gallery.addEventListener(event, () => {
-    drag = undefined;
-    gallery.classList.remove('is-dragging');
-  });
-}
+gallery.addEventListener('pointercancel', () => { drag = undefined; });
+gallery.addEventListener('keydown', (event) => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  moveGallery(event.key === 'ArrowRight' ? 1 : -1);
+});
