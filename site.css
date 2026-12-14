@@ -90,7 +90,7 @@ h3 { font-size:clamp(1.35rem,3vw,2rem); }
 .nav.language-only { justify-content:flex-end; }
 
 .gallery {
-  grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,3fr)) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,3.6fr) minmax(0,3fr) minmax(0,1fr);
   gap:clamp(5px,1.4vw,14px);
   padding-block:20px;
 }
@@ -100,10 +100,10 @@ h3 { font-size:clamp(1.35rem,3vw,2rem); }
   transition:scale 220ms ease;
 }
 .gallery img:nth-child(n+6) { display:none; }
-.gallery img:first-child,.gallery img:nth-child(5) { width:300%; }
+.gallery img:first-child,.gallery img:nth-child(5) { width:300%; filter:blur(2px); }
 .gallery img:first-child { justify-self:end; }
 @media (hover:hover) {
-  .gallery img:nth-child(3):hover { scale:1.08; z-index:1; }
+  .gallery img:hover { scale:1.1; z-index:1; }
 }
 @media (prefers-reduced-motion:reduce) {
   .gallery img { transition:none; }
