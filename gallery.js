@@ -52,3 +52,18 @@ gallery.addEventListener('keydown', (event) => {
   event.preventDefault();
   moveGallery(event.key === 'ArrowRight' ? 1 : -1);
 });
+
+let wheelDistance = 0;
+let lastWheelMove = 0;
+gallery.addEventListener('wheel', (event) => {
+  const horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+  if (!horizontal && !event.shiftKey) return;
+  const delta = horizontal ? event.deltaX : event.deltaY;
+  event.preventDefault();
+  if (performance.now() - lastWheelMove < 350) return;
+  wheelDistance += delta * (event.deltaMode === 1 ? 16 : 1);
+  if (Math.abs(wheelDistance) < 25) return;
+  moveGallery(wheelDistance > 0 ? 1 : -1);
+  wheelDistance = 0;
+  lastWheelMove = performance.now();
+}, { passive: false });
