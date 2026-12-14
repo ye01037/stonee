@@ -18,9 +18,13 @@ function moveGallery(direction) {
   images.forEach((image, index) => {
     const before = previous[index];
     const after = image.getBoundingClientRect();
-    const offset = image === wrapping ? direction * after.width : before.left - after.left;
+    if (!after.width) return;
+    const offset = before.width && image !== wrapping
+      ? before.left - after.left
+      : direction * after.width;
+    const scale = before.width ? before.width / after.width : 1;
     image.animate([
-      { transform: `translateX(${offset}px) scale(${before.width / after.width})` },
+      { transform: `translateX(${offset}px) scale(${scale})` },
       { transform: 'none' },
     ], { duration: 300, easing: 'cubic-bezier(.22,.72,.24,1)' });
   });

@@ -86,3 +86,6 @@ h3 { font-size:clamp(1.35rem,3vw,2rem); }
 }
 .gallery:active { cursor:grabbing; }
 .gallery:focus-visible { outline:2px solid #3d6455; outline-offset:4px; }
+
+.nav.language-only { justify-content:flex-end; }
+.gallery img:nth-child(n+4) { display:none; }
