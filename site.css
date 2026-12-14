@@ -90,13 +90,13 @@ h3 { font-size:clamp(1.35rem,3vw,2rem); }
 .nav.language-only { justify-content:flex-end; }
 
 .gallery {
-  grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,3.6fr) minmax(0,3fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,4fr) minmax(0,3fr) minmax(0,1fr);
   gap:clamp(5px,1.4vw,14px);
   padding-block:20px;
 }
 .gallery img {
   aspect-ratio:3 / 4;
-  object-fit:contain;
+  object-fit:cover;
   transition:scale 220ms ease;
 }
 .gallery img:nth-child(n+6) { display:none; }
